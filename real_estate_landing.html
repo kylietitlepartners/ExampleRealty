@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Example Realty Group</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f9f8f6;--white:#fff;--dark:#1a1a2e;--mid:#4a4a6a;--light:#8e8ea8;
+    --accent:#c8924a;--accent2:#e8b06a;--border:#e5e3df;--card:#fff;
+    --radius:12px;--shadow:0 2px 16px rgba(0,0,0,.08);
+  }
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  img{display:block;width:100%;object-fit:cover}
+
+  /* NAV */
+  nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+  .nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px}
+  .logo{font-size:1.25rem;font-weight:700;color:var(--dark);letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{font-size:.9rem;font-weight:500;color:var(--mid);transition:color .2s}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{background:var(--accent);color:#fff;padding:9px 20px;border-radius:8px;font-size:.88rem;font-weight:600;transition:background .2s}
+  .nav-cta:hover{background:var(--accent2)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{width:24px;height:2px;background:var(--dark);border-radius:2px;transition:.3s}
+  .mobile-menu{display:none;background:var(--white);border-top:1px solid var(--border);padding:16px 24px}
+  .mobile-menu a{display:block;padding:10px 0;color:var(--mid);font-weight:500;border-bottom:1px solid var(--border)}
+  .mobile-menu a:last-child{border-bottom:none}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#1a1a2e 0%,#2d2d4e 60%,#3d3060 100%);color:#fff;padding:90px 24px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .hero-inner{max-width:700px;margin:auto;position:relative}
+  .hero-tag{display:inline-block;background:rgba(200,146,74,.2);border:1px solid rgba(200,146,74,.4);color:var(--accent2);font-size:.8rem;font-weight:600;padding:5px 14px;border-radius:20px;letter-spacing:.5px;margin-bottom:20px;text-transform:uppercase}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.15;margin-bottom:18px}
+  .hero h1 span{color:var(--accent2)}
+  .hero p{font-size:1.05rem;color:rgba(255,255,255,.75);margin-bottom:36px;max-width:520px;margin-left:auto;margin-right:auto}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:#fff;padding:13px 28px;border-radius:9px;font-weight:700;font-size:.95rem;transition:background .2s,transform .15s}
+  .btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+  .btn-outline{background:transparent;color:#fff;padding:13px 28px;border-radius:9px;font-weight:600;font-size:.95rem;border:2px solid rgba(255,255,255,.3);transition:.2s}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+  /* SECTIONS */
+  section{padding:70px 24px}
+  .section-inner{max-width:1200px;margin:auto}
+  .section-label{font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--dark);margin-bottom:12px}
+  .section-sub{color:var(--mid);max-width:540px;font-size:.97rem}
+  .section-header{margin-bottom:48px}
+  .alt-bg{background:var(--white)}
+
+  /* ANNOUNCEMENTS */
+  .announce-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+  .announce-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+  .announce-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+  .announce-tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:3px 10px;border-radius:20px;margin-bottom:12px}
+  .tag-event{background:#e8f4fd;color:#2980b9}
+  .tag-news{background:#fef9e7;color:#d68910}
+  .tag-community{background:#eafaf1;color:#27ae60}
+  .announce-card h3{font-size:1rem;font-weight:700;margin-bottom:8px;color:var(--dark)}
+  .announce-card p{font-size:.875rem;color:var(--mid);line-height:1.55}
+  .announce-date{font-size:.78rem;color:var(--light);margin-top:12px;font-weight:500}
+
+  /* AGENTS */
+  .agents-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+  .agent-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;text-align:center}
+  .agent-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(0,0,0,.12)}
+  .agent-img{height:200px;background:linear-gradient(135deg,#e8e6f0,#d5d3e8);display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+  .agent-info{padding:20px}
+  .agent-info h3{font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:3px}
+  .agent-title{font-size:.8rem;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+  .agent-bio{font-size:.83rem;color:var(--mid);line-height:1.5;margin-bottom:14px}
+  .agent-contact{display:flex;flex-direction:column;gap:5px}
+  .agent-contact a{font-size:.8rem;color:var(--mid);transition:color .2s}
+  .agent-contact a:hover{color:var(--accent)}
+
+  /* LISTINGS */
+  .listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+  .listing-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+  .listing-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(0,0,0,.13)}
+  .listing-img{height:210px;background:linear-gradient(135deg,#dde8f0,#c8d8e8);display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+  .listing-badge{position:absolute;top:14px;left:14px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+  .listing-body{padding:20px}
+  .listing-price{font-size:1.35rem;font-weight:800;color:var(--dark);margin-bottom:4px}
+  .listing-addr{font-size:.87rem;color:var(--mid);margin-bottom:12px}
+  .listing-specs{display:flex;gap:16px;font-size:.82rem;color:var(--mid);margin-bottom:14px;flex-wrap:wrap}
+  .listing-spec{display:flex;align-items:center;gap:4px}
+  .listing-desc{font-size:.85rem;color:var(--mid);line-height:1.5;margin-bottom:16px}
+  .listing-btns{display:flex;gap:10px}
+  .btn-sm{padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s;border:none}
+  .btn-sm-primary{background:var(--accent);color:#fff}
+  .btn-sm-primary:hover{background:var(--accent2)}
+  .btn-sm-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn-sm-outline:hover{background:var(--accent);color:#fff}
+
+  /* BLOG */
+  .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .blog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+  .blog-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.11)}
+  .blog-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+  .blog-body{padding:20px}
+  .blog-cat{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);margin-bottom:8px}
+  .blog-body h3{font-size:1rem;font-weight:700;color:var(--dark);margin-bottom:8px;line-height:1.4}
+  .blog-body p{font-size:.85rem;color:var(--mid);line-height:1.55;margin-bottom:14px}
+  .blog-meta{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--light)}
+  .blog-read{color:var(--accent);font-weight:600;font-size:.83rem;transition:color .2s}
+  .blog-read:hover{color:var(--accent2)}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .contact-info h3{font-size:1.3rem;font-weight:700;margin-bottom:14px}
+  .contact-info p{color:var(--mid);font-size:.93rem;margin-bottom:28px}
+  .contact-detail{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+  .c-icon{width:40px;height:40px;background:rgba(200,146,74,.12);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .c-text strong{display:block;font-size:.88rem;font-weight:700;color:var(--dark)}
+  .c-text span{font-size:.83rem;color:var(--mid)}
+  .contact-form{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-group{margin-bottom:18px}
+  .form-group label{display:block;font-size:.83rem;font-weight:600;color:var(--dark);margin-bottom:6px}
+  .form-group input,.form-group textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem;font-family:inherit;color:var(--dark);background:var(--bg);transition:border-color .2s}
+  .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent)}
+  .form-group textarea{resize:vertical;min-height:110px}
+  .form-submit{width:100%;background:var(--accent);color:#fff;padding:13px;border:none;border-radius:9px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s}
+  .form-submit:hover{background:var(--accent2)}
+  .form-success{display:none;background:#eafaf1;border:1px solid #a9dfbf;border-radius:8px;padding:14px;text-align:center;color:#1e8449;font-weight:600;font-size:.9rem;margin-top:14px}
+
+  /* FOOTER */
+  footer{background:var(--dark);color:rgba(255,255,255,.7);text-align:center;padding:32px 24px;font-size:.85rem}
+  footer strong{color:#fff}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+    .mobile-menu.open{display:block}
+    .contact-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    section{padding:50px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Example <span>Realty</span></div>
+    <ul class="nav-links">
+      <li><a href="#announcements">Community</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#listings">Listings</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#announcements" onclick="toggleMenu()">Community</a>
+    <a href="#team" onclick="toggleMenu()">Our Team</a>
+    <a href="#listings" onclick="toggleMenu()">Listings</a>
+    <a href="#blog" onclick="toggleMenu()">Blog</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">📍 Serving the Greater Metro Area</div>
+    <h1>Find Your Perfect <span>Home</span> With Us</h1>
+    <p>Local expertise, personalized service, and a deep commitment to connecting you with the right property and community.</p>
+    <div class="hero-btns">
+      <a href="#listings" class="btn-primary">View Listings</a>
+      <a href="#contact" class="btn-outline">Schedule a Call</a>
+    </div>
+  </div>
+</div>
+
+<!-- ANNOUNCEMENTS -->
+<section id="announcements">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Stay Connected</div>
+      <h2 class="section-title">Local Community Announcements</h2>
+      <p class="section-sub">Stay up to date with events, news, and happenings in your neighborhood.</p>
+    </div>
+    <div class="announce-grid" id="announceGrid"></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="alt-bg">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-sub">Dedicated professionals with deep local knowledge and a passion for real estate.</p>
+    </div>
+    <div class="agents-grid" id="agentsGrid"></div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section id="listings">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Properties Available</div>
+      <h2 class="section-title">Current Listings</h2>
+      <p class="section-sub">Explore our handpicked selection of available homes and investment properties.</p>
+    </div>
+    <div class="listings-grid" id="listingsGrid"></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="alt-bg">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Insights & Advice</div>
+      <h2 class="section-title">From Our Blog</h2>
+      <p class="section-sub">Market trends, buying tips, local guides, and more from our experienced team.</p>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">Reach Out</div>
+      <h2 class="section-title">Let's Talk Real Estate</h2>
+      <p class="section-sub">Whether you're buying, selling, or just exploring — we're here to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>We'd love to hear from you</h3>
+        <p>Fill out the form and one of our agents will get back to you within one business day. No pressure — just a conversation.</p>
+        <div class="contact-detail">
+          <div class="c-icon">📍</div>
+          <div class="c-text"><strong>Office</strong><span>142 Maple Avenue, Suite 300<br>Metro City, ST 10001</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">📞</div>
+          <div class="c-text"><strong>Phone</strong><span>(555) 820-4400</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">✉️</div>
+          <div class="c-text"><strong>Email</strong><span>hello@meridianrealty.com</span></div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">🕐</div>
+          <div class="c-text"><strong>Hours</strong><span>Mon–Fri: 9am–6pm<br>Sat: 10am–4pm</span></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Jane"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Smith"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="jane@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000"/>
+        </div>
+        <div class="form-group">
+          <label>How can we help?</label>
+          <textarea id="message" placeholder="I'm interested in buying a 3-bedroom home in the downtown area..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Message →</button>
+        <div class="form-success" id="formSuccess">✅ Message sent! We'll be in touch within one business day.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Example Realty Group</strong> · 142 Maple Avenue, Suite 300, Metro City · (555) 820-4400</p>
+  <p style="margin-top:8px">© 2025 Example Realty Group. All rights reserved.</p>
+</footer>
+
+<script>
+// ── DATA (edit these to update the page) ──────────────────────────────────
+
+const announcements = [
+  { tag:"Event", tagClass:"tag-event", emoji:"🌳", title:"Spring Neighborhood Cleanup", text:"Join us Saturday April 19th from 9am–12pm. Gloves and bags provided. Meet at Riverside Park main entrance.", date:"April 13, 2025" },
+  { tag:"News", tagClass:"tag-news", emoji:"🏗️", title:"New Community Center Opening Soon", text:"The long-awaited Oak Street Community Center is set to open its doors this June with fitness classes, coworking, and family programs.", date:"April 10, 2025" },
+  { tag:"Community", tagClass:"tag-community", emoji:"🍎", title:"Farmers Market Returns May 1st", text:"The beloved weekend farmers market is back! Expect 40+ local vendors, live music, and food trucks every Saturday through October.", date:"April 8, 2025" },
+];
+
+const agents = [
+  { emoji:"👩‍💼", name:"Sarah Mitchell", title:"Senior Agent", bio:"10+ years helping families find their forever homes in the metro area. Specializes in residential and first-time buyers.", phone:"(555) 820-4401", email:"sarah@meridianrealty.com" },
+  { emoji:"👨‍💼", name:"David Chen", title:"Luxury Specialist", bio:"Expert in high-end properties and investment portfolios. Former architect with an eye for quality construction.", phone:"(555) 820-4402", email:"david@meridianrealty.com" },
+  { emoji:"👩‍💼", name:"Priya Nair", title:"Buyer's Agent", bio:"Known for her patient, personalized approach. Fluent in English, Hindi, and Spanish — here to help every client.", phone:"(555) 820-4403", email:"priya@meridianrealty.com" },
+  { emoji:"👨‍💼", name:"Tom Rossi", title:"Commercial & Relocation", bio:"Specializes in commercial real estate and helping out-of-state buyers navigate the local market with ease.", phone:"(555) 820-4404", email:"tom@meridianrealty.com" },
+];
+
+const listings = [
+  { badge:"New", emoji:"🏡", price:"$489,000", addr:"224 Birchwood Lane, Metro City", beds:3, baths:2, sqft:"1,840", desc:"Charming colonial with updated kitchen, hardwood floors, and a spacious backyard. Walk to schools and parks." },
+  { badge:"Open House", emoji:"🏠", price:"$675,000", addr:"58 Lakeview Drive, Northbrook", beds:4, baths:3, sqft:"2,650", desc:"Modern craftsman with lake views, vaulted ceilings, chef's kitchen, and a beautifully landscaped patio." },
+  { badge:"Price Reduced", emoji:"🏘️", price:"$339,900", addr:"1102 Elm Street, Unit 4B, Metro City", beds:2, baths:1, sqft:"1,100", desc:"Sun-filled condo in a sought-after building. Updated bath, new appliances, in-unit laundry, secured parking." },
+];
+
+const posts = [
+  { bg:"#fef3e8", emoji:"📈", cat:"Market Trends", title:"Metro Area Home Prices: What to Expect in 2025", snippet:"Inventory remains tight as buyer demand stays strong heading into spring. Here's what our data says about pricing trends for the coming months.", date:"Apr 9, 2025", read:"5 min read" },
+  { bg:"#e8f4fd", emoji:"🔑", cat:"Buying Tips", title:"First-Time Buyer? 7 Things Your Agent Won't Always Tell You", snippet:"From waived contingencies to the true cost of closing, we break down the insider knowledge that can save you thousands.", date:"Apr 3, 2025", read:"7 min read" },
+  { bg:"#eafaf1", emoji:"🌆", cat:"Local Insights", title:"The 5 Neighborhoods You Should Be Watching Right Now", snippet:"Three up-and-coming pockets of Metro City are seeing renewed investment and rising interest. Are they right for you?", date:"Mar 28, 2025", read:"6 min read" },
+];
+
+// ── RENDER ─────────────────────────────────────────────────────────────────
+
+document.getElementById('announceGrid').innerHTML = announcements.map(a=>`
+  <div class="announce-card">
+    <span class="announce-tag ${a.tagClass}">${a.tag}</span>
+    <h3>${a.emoji} ${a.title}</h3>
+    <p>${a.text}</p>
+    <div class="announce-date">📅 ${a.date}</div>
+  </div>`).join('');
+
+document.getElementById('agentsGrid').innerHTML = agents.map(a=>`
+  <div class="agent-card">
+    <div class="agent-img">${a.emoji}</div>
+    <div class="agent-info">
+      <h3>${a.name}</h3>
+      <div class="agent-title">${a.title}</div>
+      <p class="agent-bio">${a.bio}</p>
+      <div class="agent-contact">
+        <a href="tel:${a.phone}">📞 ${a.phone}</a>
+        <a href="mailto:${a.email}">✉️ ${a.email}</a>
+      </div>
+    </div>
+  </div>`).join('');
+
+document.getElementById('listingsGrid').innerHTML = listings.map(l=>`
+  <div class="listing-card">
+    <div class="listing-img">
+      ${l.emoji}
+      <span class="listing-badge">${l.badge}</span>
+    </div>
+    <div class="listing-body">
+      <div class="listing-price">${l.price}</div>
+      <div class="listing-addr">📍 ${l.addr}</div>
+      <div class="listing-specs">
+        <span class="listing-spec">🛏 ${l.beds} Beds</span>
+        <span class="listing-spec">🚿 ${l.baths} Baths</span>
+        <span class="listing-spec">📐 ${l.sqft} sqft</span>
+      </div>
+      <p class="listing-desc">${l.desc}</p>
+      <div class="listing-btns">
+        <button class="btn-sm btn-sm-primary" onclick="alert('Scheduling tour for: '+this.closest('.listing-card').querySelector('.listing-addr').textContent)">Schedule Tour</button>
+        <button class="btn-sm btn-sm-outline" onclick="alert('Viewing details for: '+this.closest('.listing-card').querySelector('.listing-addr').textContent)">View Details</button>
+      </div>
+    </div>
+  </div>`).join('');
+
+document.getElementById('blogGrid').innerHTML = posts.map(p=>`
+  <div class="blog-card">
+    <div class="blog-img" style="background:${p.bg}">${p.emoji}</div>
+    <div class="blog-body">
+      <div class="blog-cat">${p.cat}</div>
+      <h3>${p.title}</h3>
+      <p>${p.snippet}</p>
+      <div class="blog-meta">
+        <span>${p.date} · ${p.read}</span>
+        <a href="#" class="blog-read">Read more →</a>
+      </div>
+    </div>
+  </div>`).join('');
+
+// ── FORM ───────────────────────────────────────────────────────────────────
+function submitForm(){
+  const f={fname:document.getElementById('fname'),email:document.getElementById('email'),message:document.getElementById('message')};
+  if(!f.fname.value.trim()||!f.email.value.trim()||!f.message.value.trim()){
+    alert('Please fill in your name, email, and message.');return;
+  }
+  document.getElementById('formSuccess').style.display='block';
+  Object.values(f).forEach(el=>el.value='');
+  document.getElementById('lname').value='';
+  document.getElementById('phone').value='';
+}
+
+// ── MOBILE NAV ─────────────────────────────────────────────────────────────
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+</script>
+</body>
+</html>
